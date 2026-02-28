@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="product_detail">
+        <div class="product_detail_side">
+            <p class="pd_name">{{ product.name }}</p>
+            <p class="pd_price">{{ product.price }}</p>
+            {% if product.available %}
+                <p class="product__available product__available_true">В наличии</p>
+            {% else %}
+                <p class="product__available product__available_false">Нет в наличии</p>
+            {% endif %}
+            <form action="/cart/add/{{ product.id }}/" class="pd_form" method="POST">
+                {% csrf_token %}
+                
+                <label>Количество:</label>
+                <input type="number" name="quantity" value="1" min="1" class="pd_quantity">
+                
+                <input type="submit" class="pd_add_to_cart" value="Добавить в корзину">
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

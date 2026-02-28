@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="products">
+        {% for product in products %}
+            <a href="/catalog/{{ product.id }}/" class="product__link">
+                <div class="product">
+                    <p class="product__name">{{ product.name }}</p>
+                    <p class="product__price">{{ product.price }}</p>
+                    {% if product.available %}
+                        <p class="product__available product__available_true">В наличии</p>
+                    {% else %}
+                        <p class="product__available product__available_false">Нет в наличии</p>
+                    {% endif %}
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</body>
+</html>

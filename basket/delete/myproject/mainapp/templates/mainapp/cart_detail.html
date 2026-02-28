@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="cd_wrapper">
+        <div class="cd">
+            <p class="cd__title">Корзина</p>
+            <table class="cd__table">
+                <tr class="cd__tr">
+                    <th class="cd__th">Название</th>
+                    <th class="cd__th">Цена</th>
+                    <th class="cd__th">Количество</th>
+                    <th class="cd__th">Общая стоимость</th>
+                </tr>
+                {% for item in cart %}
+                <tr class="cd__tr">
+                    <td class="cd__td">{{ item.product.name }}</td>
+                    <td class="cd__td">{{ item.price }}$</td>
+                    <td class="cd__td">
+                        <form action="/cart/add/{{ item.product.id }}/" method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="update" value="1">
+                            <input type="number" name="quantity" value="{{ item.quantity }}">
+                            <input type="submit"  value="Изменить">
+                        </form>
+                    </td>
+                    <td class="cd__td">{{ item.total_price }}$</td>
+                    <td class="cd__td"><a href="/cart/remove/{{ item.product.id }}" class="cd__remove">Удалить</a></td>
+                </tr>
+                {% endfor %}
+                <tr class="cd__tr">
+                    <td colspan="3" class="cd__td">Итоговая стоимость</td>
+                    <td class="cd__td">{{ cart.get_total_price }}$</td>
+                </tr>
+            </table>
+            <a href="{% url 'cart_clear' %}" class="cd__cart_clear">
+                Очистить корзину
+            </a>
+        </div>
+    </div>
+</body>
+</html>
